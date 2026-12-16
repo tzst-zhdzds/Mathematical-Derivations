@@ -47,27 +47,7 @@
   </nav>
 
   <article>
-    <h1>Card Title</h1>
-
-    <p>Introduce the question this card will answer.</p>
-
-    <h2>Definition</h2>
-
-    <p>Define the new concept and explain its notation.</p>
-
-    <h2>Example</h2>
-
-    <p>Explain the example in words.</p>
-
-    <p class="formula">1 + 2 = 3</p>
-
-    <h2 id="theorem-N">Theorem N: Theorem Title</h2>
-
-    <p>State the assumptions and the conclusion.</p>
-
-    <h2>Proof</h2>
-
-    <p>Explain each step and cite the results you use.</p>
+    
 
   </article>
 </body>
