@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZFC Axioms</title>
+  <title>集合化公理论</title>
 
   <style>
     * {
@@ -53,82 +53,31 @@
 
 <body>
   <nav>
-    <a href="../index.html">Back to home page</a>
+    <a href="../index.html">返回主页</a>
   </nav>
 
   <article>
-    <h1>ZFC Axioms</h1>
-
+    <h1>集合化公理论</h1>
     <p>
-      To reason about sets,
-      we need some starting assumptions about sets themselves.
-      We call these assumptions axioms.
+      集合化公理论中我们首先需要确定两个概念：集合（Set）和属于（Membership，符号∈）。
+      我们将集合定义为一些对象所构成的集体，其中每个对象叫做这个集合的元素（Element）。
+      x ∈ A 表达元素x属于集合A。
     </p>
-
+    <h2>ZFC公理体系</h2>
     <p>
-      We will start with an example of how to use
-      an axiom, then look at what each of the other axioms lets us do.
+      ZFC是当前数学最被广泛接受的一套数学公理体系，全名为 Zermelo–Fraenkel Set Theory with Choice，一共包括了10条公理。
+      什么是公理（Axiom）？公理就是不需要证明，默认为真的命题。
+      在ZFC公理体系中，所有的对象都是集合！
     </p>
-
-    <h2>The Language of Sets</h2>
-
-    <p>
-      In ZFC, our variables stand for sets. We take "set" and
-      "is an element of" as basic ideas. A set can itself be an
-      element of another set. In x ∈ A, both x and A are sets. The statement says that x is an element of A. Capitalization is only a naming convention.
-    </p>
-
-    <p class="formula">x ∈ A</p>
-
-    <p>
-      Read this as "x is an element of A" or "x belongs to A."
-      And for its negate, we write x ∉ A as a shorter way to write ¬(x ∈ A).
-    </p>
-
-    <p class="formula">A = B</p>
-
-    <p>
-      Read this as "A and B are the same set." Two different letters
-      can name the same object. We write A ≠ B when A and B are
-      different objects.
-    </p>
-
-    <p>
-  Every object equals itself, so x = x is always true.
-  If A = B, we can replace A with B in a statement without changing
-  its truth value. For example, if x ∈ A and A = B, then x ∈ B.
-</p>
-
-    <h2 id="axiom-1">Axiom 1: The Axiom of Extensionality</h2>
-
-    <p>
-      If A and B have exactly the same elements, then A = B.
-      We can write this using the symbols from Basic Logic.
-    </p>
-
+    <h2 id="axiom-1">公理1：外延公理（Extensionality Axiom）</h2>
     <p class="formula">
-      ∀A ∀B ([∀x (x ∈ A ⇔ x ∈ B)] ⇒ A = B)
+      ∀A∀B ([∀x (x ∈ A ↔ x ∈ B)] ⇒ A = B)
     </p>
-
-    <p>Read the statement from the outside in.</p>
-
-    <ul>
-      <li>
-        ∀A ∀B means that we may take any sets A and B.
-      </li>
-      <li>
-        ∀x (x ∈ A ⇔ x ∈ B) is the condition we must check.
-        Every element of A belongs to B, and every element of B
-        belongs to A.
-      </li>
-      <li>
-        ⇒ A = B gives the conclusion we may draw once we have
-        established that condition.
-      </li>
-    </ul>
-
+    <p>
+      在这里，这表达的是任取两个集合A，B，任取属于A的元素x，这个元素同样属于B；
+      并且任取属于B的元素，这个元素同样属于A，那么这两个集合是等价的。/undone
+    </p>
     <h2>Why Is the Empty Set Unique?</h2>
-
     <p>
       Suppose E and F are both sets with no elements. Could they
       be different sets? Pick any x. The statement x ∈ E is false,
