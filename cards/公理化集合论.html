@@ -152,68 +152,29 @@
     </p>
 
     <h2 id="axiom-7">公理7：替换公理模式（Replacement Axiom Schema）</h2>
+    <p class="formula">
+     ∀A (∀x ∈ A ∃!y P(x, y)) ⇒ ∃B∀y (y ∈ B ⇔ ∃x ∈ A P(x, y)))
+    </p>
     <p>
-      Suppose we have a set A and a rule expressed in the language
-      of set theory. If the rule assigns exactly one output to each
-      element of A, Replacement says that all the resulting outputs
-      form a set.
+      这个恐怕是最难懂的一个公理了，其意思为一个集合A中的每一个元素x，通过某种条件都能得到唯一对应的y，
+      则至少存在一个集合B，其中的元素是集合A中所有x对应的所有y。
     </p>
 
+    <h2 id="axiom-8">公理8：正则公理（Foundation Axiom）</h2>
+    <p class="formula">
+      ∀A (A ≠ ∅ ⇒ ∃x ∈ A ∀y ¬(y ∈ x ∧ y ∈ A))
+    </p>
     <p>
-      For example, the rule might assign {x} to each x in A.
-      Replacement lets us collect all those singletons into a set,
-      even when the singletons themselves do not belong to A.
+      这条公理表达任何集合中都至少存在一个元素集合x，其本身和它的元素集合x没有任何共同的元素。
     </p>
 
+    <h2 id="axiom-9">公理9：选择公理（Choice Axiom）</h2>
     <p>
-      Separation and Replacement are called axiom schemas.
-      Each describes a pattern. Substituting a particular allowed
-      formula into the pattern gives an axiom.
+      ∀A (((∀x ∈ A (x ≠ ∅)) ∧ (∀x ∈ A ∀y ∈ A (x ≠ y ⇒ ∀z ¬(z ∈ x ∧ z ∈ y)))) ⇒ ∃B ∀x ∈ A ∃!z (z ∈ x ∧ z ∈ B))
     </p>
-
-    <h2 id="axiom-8">Axiom 8: Foundation</h2>
-
     <p>
-      A set is nonempty if it has at least one element. Foundation
-      says that every nonempty set A has some element b such that
-      b and A have no element in common.
-    </p>
-
-    <p>
-      For example, could a set x belong to itself? Suppose x ∈ x
-      and form A = {x}. The set A is nonempty, so Foundation applies.
-      Its only element is x, so x would have to be the element
-      that has nothing in common with A.
-    </p>
-
-    <p>
-      But x ∈ x by our assumption, and x ∈ A because A = {x}.
-      Thus x is an element common to both x and A. This contradiction
-      shows that no set belongs to itself.
-    </p>
-
-    <h2 id="axiom-9">Axiom 9: The Axiom of Choice</h2>
-
-    <p>
-      The C in ZFC stands for Choice. Suppose F is a set and every
-      member of F is nonempty. The Axiom of Choice says that there
-      exists a single assignment that selects one element from each
-      member of F. Later, we will call this assignment a choice function.
-    </p>
-
-    <p>
-      Why is this different from saying "pick any x" in a proof?
-      When we proved uniqueness of the empty set, we considered an
-      arbitrary x so that our reasoning would apply to every x.
-      We only needed to compare the statements x ∈ E and x ∈ F.
-    </p>
-
-    <p>
-      Choice addresses a different question. For each member of F,
-      we know that at least one element is available. Can all those
-      selections be made together in one assignment, even if we
-      have no particular selection rule in mind? The Axiom of Choice
-      says yes.
+      这个也是相当抽象的，可以这么理解：任取一个所有元素都是非空集合的集合A，并且所有的元素集合中不得有相同的元素，
+      则至少存在一个集合B，使其恰好只从A的每个元素集合中只选择一个元素。
     </p>
   </article>
 </body>
