@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subsets</title>
+  <title>子集，幂集，交集和并集</title>
 
   <style>
     * {
@@ -53,103 +53,40 @@
 
 <body>
   <nav>
-    <a href="../index.html">Back to home page</a>
+    <a href="../index.html">返回主页</a>
   </nav>
 
   <article>
-    <h1>Subsets</h1>
-
-    <h2>Definition</h2>
-
+    <h2 id="theorem-2">定理2：互为子集的集合相等</h2>
+    <p class="formula">
+      A = B ⇔ (A ⊆ B ∧ B ⊆ A)
+    </p>
     <p>
-      Let A and B be sets. We say that A is a subset of B if every
-      element of A also belongs to B. We write A ⊆ B.
+      假设集合A和集合B是一个集合，或者说它们的元素完全相同，则∀x ∈ A，由于两个集合有完全相同的元素，则x必定属于B，根据定义，A是B的子集。
+      反之，同理，B是A的子集。
+    </p>
+    <p>
+      现在假设A是B的子集并且B是A的子集。则A中所有的元素必定在B中，B中所有的元素必定在A中。
+      我们无法得出任何一个元素只属于B或者只属于A，则A和B有完全一样的元素。根据
+      <a href="./zfc.html#axiom-1">公理1</a>, A = B.
+      现在两边蕴含皆为真，则双向蕴含为真。
     </p>
 
-    <p class="formula">A ⊆ B ⇔ ∀x (x ∈ A ⇒ x ∈ B)</p>
-
+    <h2 id="theorem-3">定理3：空集是所有集合的子集</h2>
+    <p class="formula">
+      ∀A (∅ ⊆ A)
+    </p>
     <p>
-      For example, take distinct sets a and b. By
-      <a href="./zfc.html#axiom-3">Axiom 3</a>, we can form
-      A = {a} and B = {a, b}. The only element of A is a, and a
-      belongs to B. Therefore, A ⊆ B.
+      现在任取一个集合A，我们需要证明：
+    </p>
+    <p class="formula">
+      ∀x (x ∈ ∅ ⇒ x ∈ A)
+    </p>
+    <p>
+      显然，空集不包括任何元素。则∀x ∈ ∅为假，从真值表得出，假推真和假推假都为真，那么x ∈ A的真假也就不重要了，命题恒为真。
     </p>
 
-    <p>
-      Does B ⊆ A also hold? To test this direction, start with an
-      element of B. The element b belongs to B, but it does not
-      belong to A because the only element of A is a and b ≠ a.
-      This one counterexample shows that B ⊆ A is false.
-    </p>
-
-    <h2 id="theorem-2">Theorem 2: Equality by Mutual Inclusion</h2>
-
-    <p>Two sets are equal if and only if each is a subset of the other.</p>
-
-    <p class="formula">A = B ⇔ (A ⊆ B ∧ B ⊆ A)</p>
-
-    <p>
-      Proof, forward direction. Assume A = B. If x ∈ A, replacing
-      A with B gives x ∈ B. This proves A ⊆ B. Likewise, if x ∈ B,
-      replacing B with A gives x ∈ A. This proves B ⊆ A.
-    </p>
-
-    <p>
-      Proof, reverse direction. Assume A ⊆ B and B ⊆ A. Pick any x.
-      Each inclusion gives us one implication about this same x.
-    </p>
-
-    <ul>
-      <li>From A ⊆ B, we get x ∈ A ⇒ x ∈ B.</li>
-      <li>From B ⊆ A, we get x ∈ B ⇒ x ∈ A.</li>
-    </ul>
-
-    <p>
-      Together, the two implications give x ∈ A ⇔ x ∈ B.
-      Since x was arbitrary, A and B have exactly the same elements.
-      By <a href="./zfc.html#axiom-1">Axiom 1</a>, A = B.
-      This proves the reverse direction.
-    </p>
-
-    <h2 id="theorem-3">Theorem 3: The Empty Set Is a Subset of Every Set</h2>
-
-    <p class="formula">∀A (∅ ⊆ A)</p>
-
-    <p>
-      Proof. Let A be any set. By the definition of a subset,
-      our goal is to prove the following statement.
-    </p>
-
-    <p class="formula">∀x (x ∈ ∅ ⇒ x ∈ A)</p>
-
-    <p>
-      When would this fail? There would have to be an x for which
-      x ∈ ∅ is true and x ∈ A is false. By
-      <a href="./zfc.html#theorem-1">Theorem 1</a>, ∅ is the unique
-      set with no elements. Thus x ∈ ∅ is false for every x.
-      The implication holds for every x, so ∅ ⊆ A.
-    </p>
-
-    <h2>Membership and Inclusion</h2>
-
-    <p>
-      Take A = ∅ in <a href="#theorem-3">Theorem 3</a>.
-      We now have two statements about the same set:
-    </p>
-
-    <p class="formula">∅ ⊆ ∅</p>
-    <p class="formula">∅ ∉ ∅</p>
-
-    <p>
-      The first statement asks whether every element of the set on
-      the left belongs to the set on the right. There is no element
-      that could violate this condition.
-    </p>
-
-    <p>
-  Does the empty set belong to itself? No. The empty set has no
-  elements, so the statement ∅ ∉ ∅ is true.
-</p>
+    
   </article>
 </body>
 </html>
