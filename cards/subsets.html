@@ -86,7 +86,73 @@
       显然，空集不包括任何元素。则∀x ∈ ∅为假，从真值表得出，假推真和假推假都为真，那么x ∈ A的真假也就不重要了，命题恒为真。
     </p>
 
+    <h2>空集∅的幂集</h2>
+    <p>
+      P(∅)的元素有哪些？根据
+      <a href="./subsets.html#theorem-3">定理3</a>,
+      空集是任何集合的子集，得出
+      ∅ ⊆ ∅, 则根据幂集的定义∅ ∈ P(∅)。
+    </p>
+    <p>
+      接下来不妨假设P(∅)还存在其他元素B，根据幂集的定义，
+      B ⊆ ∅, 如果B有至少一个元素，这不可能。如果没有元素，根据<a href="./zfc.html#theorem-1">定理1</a>,
+      B = ∅。综上：
+    </p>
+    <p class="formula">
+      P(∅) = {∅}
+    </p>
+
+    <h2>集合{∅}的幂集</h2>
+    <p>
+      现在我们有一个集合A = {∅}。这里面只有一个元素∅。
+      我们来数所有的子集：
+    </p>
+    <ul>
+      <li>根据<a href="./subsets.html#theorem-3">定理3</a>，显而易见的，空集∅是它的子集。</li>
+      <li>同样，根据子集的定义，{∅}也是这个集合A的子集,注意这并不是空集，而且一个包括了空集这个元素的集合。</li>
+    </ul>
+    <p>
+      接下来我们证明不存在其他子集。任取B ⊆ A，当B = ∅的时候，显然满足；当不等于空集时，∃x ∈ B ⇒ x ∈ A，A中唯一的元素就是∅，所以x = ∅,
+      得出B = {∅}。
+    </p>
+    <p>
+      综上，根据幂集的定义，我们得到：
+    </p>
+    <p class="formula">
+      P({∅}) = {∅, {∅}}
+    </p>
     
+    <h2 id="theorem-4">Theorem 4: Inclusion of Power Sets/undone</h2>
+
+    <p>For any sets A and B,</p>
+
+    <p class="formula">A ⊆ B ⇔ P(A) ⊆ P(B).</p>
+
+    <p>
+      Proof, forward direction. Assume A ⊆ B. To prove
+      P(A) ⊆ P(B), take any X ∈ P(A). We must show X ∈ P(B).
+      By the membership test, X ⊆ A.
+    </p>
+
+    <p>
+      Take any element x of X. Since X ⊆ A, we have x ∈ A.
+      Since A ⊆ B, we then have x ∈ B. Thus every element
+      of X belongs to B, so X ⊆ B. The membership test now
+      gives X ∈ P(B). This proves P(A) ⊆ P(B).
+    </p>
+
+    <p>
+      Proof, reverse direction. Assume P(A) ⊆ P(B).
+      This tells us that every element of P(A) belongs to P(B).
+      Which element of P(A) should we use? Our goal is A ⊆ B,
+      so we want to show that A itself belongs to P(B).
+    </p>
+
+    <p>
+      Since A ⊆ A, we have A ∈ P(A). Our assumption then gives
+      A ∈ P(B). By the membership test for P(B), this means
+      exactly that A ⊆ B. This proves the reverse direction.
+    </p>
   </article>
 </body>
 </html>
