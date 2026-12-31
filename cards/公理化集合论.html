@@ -60,12 +60,12 @@
     <h1>集合化公理论</h1>
     <p>
       集合化公理论中我们首先需要确定两个概念：集合（Set）和属于（Membership，符号∈）。
-      我们将集合定义为一些对象所构成的集体，其中每个对象集合叫做这个集合的元素（Element）。
-      x ∈ A 表达元素x属于集合A。
+      我们将集合定义为一些对象所构成的集体，通常用大写字母来表达集合，集合中每个对象集合叫做这个集合的元素（Element）。通常用小写字母来表达元素。
+      A = {a, b, c, x}可以表达集合A和它的元素，x ∈ A 表达元素x属于集合A。
     </p>
     <h2>ZFC公理体系</h2>
     <p>
-      ZFC是当前数学最被广泛接受的一套数学公理体系，全名为 Zermelo–Fraenkel Set Theory with Choice，一共包括了10条公理。
+      ZFC是当前数学最被广泛接受的一套数学公理体系，全名为 Zermelo–Fraenkel Set Theory with Choice，一共包括了9条公理。
       什么是公理（Axiom）？公理就是不需要证明，默认为真的命题。
       在ZFC公理体系中，所有的对象都是集合！
     </p>
@@ -78,7 +78,7 @@
       并且任取属于B的元素，这个元素同样属于A，那么这两个集合是等价的。
     </p>
 
-    <h2 id="axiom-2">公理2：分离公理模式（Seperation Axiom）</h2>
+    <h2 id="axiom-2">公理2：分离公理模式（Seperation Axiom Schema）</h2>
     <p class="formula">
       ∀A∃B∀x (x ∈ B ⇔ (x ∈ A ∧ P(x)))
     </p>
@@ -113,7 +113,7 @@
       任取一个集合A，一定存在至少一个集合B，其是由A的所有元素的所有元素构成的。
     </p>
 
-    <h2>子集</h2>
+    <h2>子集（Subset）</h2>
     <p>
       在下一个公理前，我们先定义一个概念：子集。集合A是集合B的子集记作A ⊆ B，对其定义如下：
     </p>
@@ -121,51 +121,37 @@
       A ⊆ B := ∀x (x ∈ A ⇒ x ∈ B)
     </p>
     <p>
-      /undone
+      任取A的元素，只要A里面的所有元素都是B的元素，那么A就是B的子集。
     </p>
+    
     <h2 id="axiom-5">公理5：幂集公理（Power Set Axiom）</h2>
-
+    <p class="formula">
+      ∀A∃B∀x (x ∈ B ⇔ x ⊆ A)
+    </p>
     <p>
-      A set B is a subset of A if every element of B also belongs
-      to A. We write this as B ⊆ A.
+      任取集合A，一定存在至少一个集合B，使其元素为A的所有的子集，我们将这种集合记作𝒫(A)，称为A的幂集。
+    </p>
+    
+    <h2>后继运算（Successor）</h2>
+    <p>
+      对于集合x，它的后继一般写作S(x)，定义为：
+    </p>
+    <p class="formula">
+      ∀x (x ∈ B ⇔ (x = A ∨ x ∈ A))
+    </p>
+    <p>
+      也就是说，一个集合的后继如果存在，则是由其集合中的所有元素和这个集合本身所构成的一个集合。
+    </p>
+    
+    <h2 id="axiom-6">公理6：无穷公理（Inifinity Axiom）</h2>
+    <p class="formula">
+      ∃A (∅ ∈ A ∧ ∀x (x ∈ A ⇒ S(x) ∈ A))
+    </p>
+    <p>
+      这条公理意思是，至少存在一个集合A，其元素包括A和它的后继，并且它一定包括空集。
     </p>
 
-    <p>
-      The Power Set Axiom says that for every set A, there exists
-      a set whose elements are exactly all subsets of A. We call it
-      the power set of A and write P(A).
-    </p>
-
-    <p class="formula">B ∈ P(A) ⇔ B ⊆ A</p>
-
-    <h2 id="axiom-6">Axiom 6: Infinity</h2>
-
-    <p>
-      Given a set x, Pairing lets us form {x}. Taking the union
-      x ∪ {x} keeps every element of x and includes x itself as
-      an element. We call the result the successor of x.
-    </p>
-
-    <p class="formula">S(x) = x ∪ {x}</p>
-
-    <p>
-      The Axiom of Infinity says that there exists a set I with
-      both of the following properties.
-    </p>
-
-    <ul>
-      <li>∅ belongs to I.</li>
-      <li>Whenever x belongs to I, its successor S(x) also belongs to I.</li>
-    </ul>
-
-    <p>
-      For example, since ∅ belongs to I, its successor must also
-      belong to I. We can apply the same rule again to that successor.
-      Later, we will use I to construct the set of natural numbers.
-    </p>
-
-    <h2 id="axiom-7">Axiom 7: Replacement</h2>
-
+    <h2 id="axiom-7">公理7：替换公理模式（Replacement Axiom Schema）</h2>
     <p>
       Suppose we have a set A and a rule expressed in the language
       of set theory. If the rule assigns exactly one output to each
