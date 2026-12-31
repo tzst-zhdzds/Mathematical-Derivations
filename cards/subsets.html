@@ -143,7 +143,10 @@
       A ⊊ B ⇔ (A ⊆ B ∧ ∃x (x ∈ B ∧ x ∉ A))
     </p>
     <p>
-      /undone
+      假设A是B的真子集，根据定义A ⊆ B ∧ A ≠ B，我们不妨假设B ⊆ A，则得出A = B，显然与条件冲突，则B ⊈ A。
+      根据<a href="./空集和子集.html#theorem-7">定理7</a>，得出∃x (x ∈ B ∧ x ∉ A)。
+      现在假设A是B的子集并且B至少有一个元素不在A中，则不妨继续假设A = B，则根据<a href="./空集和子集.html#theorem-2">定理2</a>，
+      B ⊆ A，与条件冲突，则A不可能和B相同。根据真子集的定义，得到A ⊊ B。
     </p>
   </article>
 </body>
