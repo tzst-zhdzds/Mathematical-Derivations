@@ -68,7 +68,7 @@
     <p>
       现在假设A是B的子集并且B是A的子集。则A中所有的元素必定在B中，B中所有的元素必定在A中。
       我们无法得出任何一个元素只属于B或者只属于A，则A和B有完全一样的元素。根据
-      <a href="./zfc.html#axiom-1">公理1</a>, A = B.
+      <a href="./公理化集合论.html#axiom-1">公理1</a>, A = B.
       现在两边蕴含皆为真，则双向蕴含为真。
     </p>
 
@@ -103,12 +103,47 @@
       ∀x ∈ C，由于C是B的子集，则x ∈ B，由于B是A的子集，则x ∈ A，由于x从C任取，所以C的所有元素都是A的元素。则根据子集的定义，C是A的子集。
     </p>
 
-    <h2 id="theorem-6">定理6：空集的子集一定是空集</h2>
+    <h2 id="theorem-6">定理6：空集的唯一子集是空集</h2>
     <p class="formula">
       A ⊆ ∅ ⇔ A = ∅
     </p>
     <p>
-      假设A是空集，则根据
+      假设A是空集，则根据<a href="./空集和子集.html#theorem-3">定理3</a>，空集是所有集合的子集，当然也包括了空集，得出空集是空集的子集。
+      现在假设A是空集的子集，同样根据<a href="./空集和子集.html#theorem-3">定理3</a>，得到∅ ∈ A，此时他们相互为子集，根据<a href="./空集和子集.html#theorem-2">定理2</a>，他们相等。
+    </p>
+
+    <h2>真子集（Proper Subset）</h2>
+    <p>
+      我们定义A如果是B的子集，且这两个集合不相等，则A是B的真子集。
+    </p>
+    <p class="formula">
+      A ⊊ B := (A ⊆ B ∧ A ≠ B)
+    </p>
+    <p>
+      既然我没都有真子集和子集了，当然会有非子集（Not Subset）的定义，表达A不是B的子集：
+    </p>
+    <p class="formula">
+      A ⊈ B := ¬(A ⊆ B)
+    </p>
+    <p>
+      就是说，只要A不是B的子集，A就是B的非子集。
+    </p>
+
+    <h2 id="theorem-7">定理7：集合A为集合B的非子集当且仅当A中至少存在一个不属于B的元素</h2>
+    <p class="formula">
+      A ⊈ B ⇔ ∃x (x ∈ A ∧ x ∉ B)
+    </p>
+    <p>
+      A为B的子集的定义为：∀x (x ∈ A ⇒ x ∈ B)，于是 A ⊈ B := ¬∀x (x ∈ A ⇒ x ∈ B)。根据量词否定的逻辑，其等价于∃x ¬(x ∈ A ⇒ x ∈ B)。
+      根据真值表，P推Q为假当且仅当P真Q假。则¬(x ∈ A ⇒ x ∈ B)等价于x ∈ A ∧ x ∉ B。于是A ⊈ B等价于∃x (x ∈ A ∧ x ∉ B)。
+    </p>
+
+    <h2 id="theorem-8">定理8：集合A为集合B的真子集当且仅当B至少存在一个A没有的元素且A是B的子集。</h2>
+    <p class="formula">
+      A ⊊ B ⇔ (A ⊆ B ∧ ∃x (x ∈ B ∧ x ∉ A))
+    </p>
+    <p>
+      /undone
     </p>
   </article>
 </body>
