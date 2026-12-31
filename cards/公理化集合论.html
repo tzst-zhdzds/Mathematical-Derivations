@@ -60,7 +60,7 @@
     <h1>集合化公理论</h1>
     <p>
       集合化公理论中我们首先需要确定两个概念：集合（Set）和属于（Membership，符号∈）。
-      我们将集合定义为一些对象所构成的集体，其中每个对象叫做这个集合的元素（Element）。
+      我们将集合定义为一些对象所构成的集体，其中每个对象集合叫做这个集合的元素（Element）。
       x ∈ A 表达元素x属于集合A。
     </p>
     <h2>ZFC公理体系</h2>
@@ -71,124 +71,59 @@
     </p>
     <h2 id="axiom-1">公理1：外延公理（Extensionality Axiom）</h2>
     <p class="formula">
-      ∀A∀B ([∀x (x ∈ A ↔ x ∈ B)] ⇒ A = B)
+      ∀A∀B ([∀x (x ∈ A ⇔ x ∈ B)] ⇒ A = B)
     </p>
     <p>
       在这里，这表达的是任取两个集合A，B，任取属于A的元素x，这个元素同样属于B；
-      并且任取属于B的元素，这个元素同样属于A，那么这两个集合是等价的。/undone
-    </p>
-    <h2>Why Is the Empty Set Unique?</h2>
-    <p>
-      Suppose E and F are both sets with no elements. Could they
-      be different sets? Pick any x. The statement x ∈ E is false,
-      and x ∈ F is also false. From our truth table, an "if and
-      only if" statement is true when both sides are false. Thus,
-      for every x, we have
+      并且任取属于B的元素，这个元素同样属于A，那么这两个集合是等价的。
     </p>
 
-    <p class="formula">x ∈ E ⇔ x ∈ F.</p>
-
+    <h2 id="axiom-2">公理2：分离公理模式（Seperation Axiom）</h2>
+    <p class="formula">
+      ∀A∃B∀x (x ∈ B ⇔ (x ∈ A ∧ P(x)))
+    </p>
     <p>
-      By extensionality, E = F. We have proved that there can be
-      at most one set with no elements. Our proof began with
-      "suppose E and F are both sets with no elements."
-      How do we know that even one such set exists?
+      任取集合A，可以筛选出其中所有符合条件P(x)的元素，至少可以构造成一个集合B。
+    </p>
+    
+    <h2 id="theorem-1">定理1：空集存在并且是唯一的</h2>
+    <p>
+      给定任意集合H，筛选出其中所有满足条件P(x)的元素x。我们将条件定义为：x∉H。
+      由于所有元素都不符合条件P(x)，所以新的集合中没有任何元素。我们将这种集合叫做空集，记作∅。
+    </p>
+    <p>
+      接下来任取空集E和空集F，那么我们可以任取集合x，由于空集不包括任何元素，x属于E这个命题显然为假，同理x属于F这个命题也显然为假。
+      根据真值表，两个命题均为假，他们的双条件命题为真，得出x ∈ E ⇔ x ∈ F为真，根据外延公理得出E = F。
+      也就是说任取空集，他们必将完全相同。得出空集是唯一的。
     </p>
 
-    <h2 id="axiom-2">Axiom 2: Separation and the Existence of the Empty Set</h2>
-
+    <h2 id="axiom-3">公理3：配对公理（Pairing Axiom）</h2>
+    <p class="formula">
+      ∀a∀b∃C∀x (x ∈ C ⇔ (x = a ∨ x = b))
+    </p>
     <p>
-      Start with a set A and a condition written in the language of
-      set theory. Separation says that there exists a set containing
-      exactly those elements of A that satisfy the condition.
+      如公式表达的，任取集合a集合b，至少存在一个集合C，使得其中的元素一定是a或b。
+    </p>
+  
+    <h2 id="axiom-4">公理4：并集公理（Union Axiom）</h2>
+    <p class="formula">
+      ∀A∃B∀x (x ∈ B ⇔ ∃y(y ∈ B ∧ x ∈ y))
+    </p>
+    <p>
+      任取一个集合A，一定存在至少一个集合B，其是由A的所有元素的所有元素构成的。
     </p>
 
+    <h2>子集</h2>
     <p>
-      The condition may also refer to other sets that we have fixed. 
-      For example, with B fixed, we may keep exactly those elements x of A for which x ∈ B.
+      在下一个公理前，我们先定义一个概念：子集。集合A是集合B的子集记作A ⊆ B，对其定义如下：
     </p>
-
-    <p>
-      To construct a set with no elements, start with any set A.
-      We can do this because the first-order logic used by ZF assumes
-      that there is at least one object, and in ZF every object is a set.
-      Now keep an element x of A only if x ≠ x. (ZF is ZFC but without axiom of choice, you will see it later.)
+    <p class="formula">
+      A ⊆ B := ∀x (x ∈ A ⇒ x ∈ B)
     </p>
-
     <p>
-      Every object equals itself, so no element passes the test.
-      Separation guarantees that the result of filtering A is still
-      a set. We have therefore found a set with no elements.
+      /undone
     </p>
-
-    <p>
-      Separation gives existence. Extensionality gives uniqueness.
-      We can now call this set the empty set and give it a symbol.
-    </p>
-
-    <p class="formula">∅</p>
-
-    <h2 id="theorem-1">Theorem 1: There Is Exactly One Empty Set</h2>
-
-    <p>
-      By <a href="#axiom-2">Axiom 2</a>, there exists a set with no elements.
-      By <a href="#axiom-1">Axiom 1</a>, any two sets with no elements are equal.
-      Therefore, there is exactly one empty set.
-    </p>
-
-    <p>
-      Some presentations of ZF include the existence of the empty set
-      as an explicit axiom. Here we derived it using Separation.
-    </p>
-
-    <h2 id="axiom-3">Axiom 3: Pairing</h2>
-
-    <p>
-  Given any sets a and b, Axiom 3 gives us a set whose elements
-  are exactly a and b. If two sets both fit this description,
-  they have exactly the same elements. By
-  Axiom 1, they are equal.
-  We write this unique set as {a, b}.
-</p>
-
-<p>
-  Taking b = a gives a set whose only element is a.
-  We write it as {a}. A set with exactly one element is called
-  a singleton.
-</p>
-
-    <p>
-      For example, {∅} has one element, namely ∅. The empty set
-      itself has no elements. We can tell them apart by checking
-      whether ∅ belongs to each one.
-    </p>
-
-    <p class="formula">∅ ∈ {∅} and ∅ ∉ ∅.</p>
-
-    <p>
-  Suppose ∅ = {∅}. We know that ∅ ∈ {∅}.
-  Replacing {∅} on the right with its equal, ∅, gives ∅ ∈ ∅.
-  But the empty set has no elements. Therefore, ∅ ≠ {∅}.
-</p>
-
-    <h2 id="axiom-4">Axiom 4: Union</h2>
-
-    <p>
-      Given a set F, there exists a set containing exactly those
-      objects that belong to some member of F. To find them, look
-      inside each member of F.
-    </p>
-
-    <p>
-      For example, Pairing gives us F = {A, B}. Its members are
-      A and B. Looking inside them collects everything that belongs
-      to A or to B, including anything that belongs to both.
-      We call the resulting set the union of A and B and write A ∪ B.
-    </p>
-
-    <p class="formula">x ∈ A ∪ B ⇔ (x ∈ A ∨ x ∈ B)</p>
-
-    <h2 id="axiom-5">Axiom 5: Power Set</h2>
+    <h2 id="axiom-5">公理5：幂集公理（Power Set Axiom）</h2>
 
     <p>
       A set B is a subset of A if every element of B also belongs
