@@ -107,7 +107,7 @@
   
     <h2 id="axiom-4">公理4：并集公理（Union Axiom）</h2>
     <p class="formula">
-      ∀A∃B∀x (x ∈ B ⇔ ∃y(y ∈ B ∧ x ∈ y))
+      ∀A∃B∀x (x ∈ B ⇔ ∃y(y ∈ A ∧ x ∈ y))
     </p>
     <p>
       任取一个集合A，一定存在至少一个集合B，其是由A的所有元素的所有元素构成的。
@@ -153,7 +153,7 @@
 
     <h2 id="axiom-7">公理7：替换公理模式（Replacement Axiom Schema）</h2>
     <p class="formula">
-     ∀A (∀x ∈ A ∃!y P(x, y)) ⇒ ∃B∀y (y ∈ B ⇔ ∃x ∈ A P(x, y)))
+     ∀A ((∀x ∈ A ∃!y P(x, y)) ⇒ ∃B∀y (y ∈ B ⇔ ∃x ∈ A P(x, y)))
     </p>
     <p>
       这个恐怕是最难懂的一个公理了，其意思为一个集合A中的每一个元素x，通过某种条件都能得到唯一对应的y，
