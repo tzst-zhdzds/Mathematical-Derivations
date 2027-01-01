@@ -80,7 +80,7 @@
       <li>∀x A，全称量词 (Universal Quantifier)。∀x A 成立，当且仅当对于论域中的每一个对象，将 x 赋值为该对象后，A 都成立。</li>
       <li>A ∧ B，合取 (Conjunction)。A ∧ B 成立，当且仅当 A 和 B 同时成立。</li>
       <li>¬A，否定 (Negation)。¬A 成立，当且仅当 A 不成立。</li>
-      <li>x = y，等号 (Equality)。x = y 成立，当且仅当 x 和 y 指代同一个对象。</li>
+      <li>x = y，等号 (Equality)。x = y 成立，当且仅当 x 和 y 指代同一个对象。相等的对象可以随意互换。</li>
     </ul>
     <h2>一些符号组合的简写符号和一些辅助符号</h2>
     <ul>
@@ -95,7 +95,7 @@
     <ul>
       <li>A ∨ B := ¬(¬A ∧ ¬B)，析取 (Disjunction)。表示 A 和 B 中至少有一个成立，允许两者同时成立。</li>
       <li>A → B := ¬(A ∧ ¬B)，蕴涵 (Implication)。表示如果 A 成立，那么 B 成立。有时候我会用双横箭头⇒，至少在我的笔记这里他们是一个意思，下面的反方向和双向箭头也是一样的。</li>
-      <li>∃x P(x) := ¬∀x ¬P(x)，存在量词 (Existential Quantifier)。表示论域中至少存在一个对象，将 x 赋值为该对象后，A 成立。</li>
+      <li>∃x P(x) := ¬∀x ¬P(x)，存在量词 (Existential Quantifier)。表示论域中至少存在一个对象，将 x 赋值为该对象后，P(x)成立。</li>
       <li>x ≠ y := ¬(x = y)，不等于 (Inequality)。表示 x 和 y 指代不同的对象。</li>
       <li>A ← B := ¬(B ∧ ¬A)，反向蕴涵 (Reverse Implication)。表示如果 B 成立，那么 A 成立。</li>
       <li>A ↔ B := (A → B) ∧ (B → A)，双向蕴涵 (Biconditional)。表示 A 和 B 具有相同的真值。</li>
@@ -124,9 +124,12 @@
     
     <h2>后文用到的一些逻辑符号和推导，看到了再回来看定义吧</h2>
     <ul>
-      <li>∃!x P(x) := ∃x∀y (P(y) ⇔ y = x)，唯一量词（Unique Existential Quantifier），表示存在且仅存在一个x，满足条件A。</li>
+      <li>∃!x P(x) := ∃x∀y (P(y) ⇔ y = x)，唯一量词（Unique Existential Quantifier），表示存在且仅存在一个x，满足条件P(x)。</li>
       <li>存在量词的否定：¬∃x P(x) ⇔ ∀x ¬P(x)；全称量词的否定：¬∀x P(x) ⇔ ∃x ¬P(x)</li>
-      <li>如果一个集合{x | P(x)}或类似的，当中这个竖着的可以理解成表达满足右侧条件的。</li>
+      <li>如果一个集合{x | P(x)}或类似的，当中这个竖着的理解成根据满足右侧的条件选取的对象组成的集合。</li>
+      <li>x ∉ A是¬(x ∈ A)的缩写，表达x不属于A。</li>
+      <li>∀x ∈ A P(x)是∀x (x ∈ A ⇒ P(x))的缩写，表达任取符合P(x)这个条件的x。</li>
+      <li>∃x ∈ A P(x)是∃x (x ∈ A ∧ P(x))的缩写，表达存在符合P(x)这个条件的x。</li>
     </ul>
   </article>
 </body>
