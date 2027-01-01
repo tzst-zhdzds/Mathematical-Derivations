@@ -55,6 +55,14 @@
 
    const cards = [
   {
+    id: "无序对和单元素集",
+    title: "无序对和单元素集",
+    type: "定理和定义",
+    file: "./cards/无序对和单元素集.html",
+    x: 0,
+    y: 600
+  },
+  {
     id: "空集和子集",
     title: "空集和子集",
     type: "定义和定理",
@@ -81,8 +89,9 @@
 ];
 
 const links = [
-  { from: "基础逻辑符号", to: "公理化集合论" },
-  { from: "公理化集合论", to: "空集和子集" }
+  { from: "空集和子集", to: "无序对和单元素集" },
+  { from: "公理化集合论", to: "空集和子集" },
+  { from: "基础逻辑符号", to: "公理化集合论" }
 ];
     
     const byId = id => document.getElementById(id);
