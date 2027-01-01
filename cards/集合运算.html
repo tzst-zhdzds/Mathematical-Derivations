@@ -8,6 +8,13 @@
   <style>
     * { box-sizing: border-box; }
 
+    .big-op {
+      font-family: "Cambria Math", serif;
+      font-size: 1.8em;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    
     body {
       max-width: 760px;
       margin: 40px auto;
@@ -51,7 +58,7 @@
 
     <h2>广义并集（Generalized Union）</h2>
     <p class="formula">
-      ⋃A := {x | ∃y ∈ A, x ∈ y}
+      <span class="big-op">⋃</span>A := {x | ∃y ∈ A, x ∈ y}
     </p>
     <p>
       设A为任意集合，其广义并集⋃A定义为A的所有元素的所有元素所构成的一个集合。
@@ -59,7 +66,7 @@
 
     <h2>广义交集（Generalized Intersection）</h2>
     <p class="formula">
-      ⋂A := {x | ∀y ∈ A, x ∈ y}
+      <span class="big-op">⋂</span>A := {x | ∀y ∈ A, x ∈ y}
     </p>
     <p>
       设A为任意非空集合，其广义交集⋂A定义为A的所有元素集合中每个集合都拥有的元素所构成的一个集合。
